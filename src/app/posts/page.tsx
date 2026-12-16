@@ -1,4 +1,5 @@
 import { posts } from '@/data/posts';
+import Link from 'next/link';
 
 export default function Posts() {
     return (
@@ -7,7 +8,7 @@ export default function Posts() {
             <ul>
                 {posts.map((post) => (
                       <li key={post.id}>
-                          <span>{post.title}</span>
+                          <Link href={`/posts/${post.id}`}>{post.title}</Link>
                          <p>{post.description}</p>
                      </li>
                 ))}
